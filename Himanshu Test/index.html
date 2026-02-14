@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>A Special Moment 💖</title>
+    <meta name="description" content="Sometimes it is not about the words, it is about the moment">
+
+    <!-- iOS Specific Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#fbc2eb">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Music Control -->
+    <div class="music-control" id="musicControl">
+        <svg class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span class="music-text">Music</span>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="tujhmein_flute_version.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Screen 1: Welcome Screen -->
+    <section class="screen active" id="screen1">
+        <div class="container">
+            <div class="content-wrapper fade-in-up">
+                <div class="heart-icon pulse">💖</div>
+                <h1 class="main-title">Hey You!</h1>
+                <p class="subtitle">I have something special to tell you...</p>
+                <button class="btn btn-primary" onclick="nextScreen(2)">
+                    <span>Continue</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14m-7-7l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="floating-hearts"></div>
+    </section>
+
+    <!-- Screen 2: Message Screen -->
+    <section class="screen" id="screen2">
+        <div class="container">
+            <div class="content-wrapper fade-in-up">
+                <div class="message-box glass-effect">
+                    <div class="sparkle-icon">✨</div>
+                    <h2 class="section-title">Sometimes...</h2>
+                    <p class="message-text">
+                        It's not about the words we say,<br>
+                        but the moments we create together.
+                    </p>
+                    <p class="message-text">
+                        Every laugh, every smile,<br>
+                        every second with you is magical.
+                    </p>
+                </div>
+                <button class="btn btn-secondary" onclick="nextScreen(3)">
+                    <span>Keep Reading</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14m-7-7l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screen 3: Compliments Screen -->
+    <section class="screen" id="screen3">
+        <div class="container">
+            <div class="content-wrapper fade-in-up">
+                <h2 class="section-title">You Are...</h2>
+                <div class="compliments-grid">
+                    <div class="compliment-card glass-effect">
+                        <div class="compliment-emoji">🌟</div>
+                        <p class="compliment-text">Amazing</p>
+                    </div>
+                    <div class="compliment-card glass-effect">
+                        <div class="compliment-emoji">💫</div>
+                        <p class="compliment-text">Beautiful</p>
+                    </div>
+                    <div class="compliment-card glass-effect">
+                        <div class="compliment-emoji">✨</div>
+                        <p class="compliment-text">Wonderful</p>
+                    </div>
+                    <div class="compliment-card glass-effect">
+                        <div class="compliment-emoji">💝</div>
+                        <p class="compliment-text">Special</p>
+                    </div>
+                    <div class="compliment-card glass-effect">
+                        <div class="compliment-emoji">🌸</div>
+                        <p class="compliment-text">Lovely</p>
+                    </div>
+                    <div class="compliment-card glass-effect">
+                        <div class="compliment-emoji">🦋</div>
+                        <p class="compliment-text">Perfect</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="nextScreen(4)">
+                    <span>Continue</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14m-7-7l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screen 4: Cuteness Meter -->
+    <section class="screen" id="screen4">
+        <div class="container">
+            <div class="content-wrapper fade-in-up">
+                <h2 class="section-title">Cuteness Level</h2>
+                <div class="meter-container glass-effect">
+                    <div class="meter-label">Measuring your cuteness...</div>
+                    <div class="meter-bar">
+                        <div class="meter-fill" id="meterFill"></div>
+                    </div>
+                    <div class="meter-result" id="meterResult">
+                        <span class="meter-percentage">100%</span>
+                        <span class="meter-verdict">Off the charts! 🎉</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="nextScreen(5)">
+                    <span>Next</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14m-7-7l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screen 5: The Question -->
+    <section class="screen" id="screen5">
+        <div class="container">
+            <div class="content-wrapper fade-in-up">
+                <div class="hearts-burst">
+                    <span class="heart-burst">💖</span>
+                    <span class="heart-burst">💕</span>
+                    <span class="heart-burst">💗</span>
+                    <span class="heart-burst">💓</span>
+                    <span class="heart-burst">💝</span>
+                </div>
+                <h2 class="section-title question-title">Will you be mine?</h2>
+                <p class="question-subtitle">Make this moment last forever...</p>
+                <div class="button-group">
+                    <button class="btn btn-yes" id="yesBtn" onclick="handleYes()">
+                        <span>Yes! 💖</span>
+                    </button>
+                    <button class="btn btn-no" id="noBtn" onmouseover="moveNoButton()" onclick="handleNo()">
+                        <span>No</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screen 6: Final Message -->
+    <section class="screen" id="screen6">
+        <div class="container">
+            <div class="content-wrapper fade-in-up">
+                <div class="celebration">
+                    <div class="confetti" id="confetti"></div>
+                    <h2 class="section-title celebration-title">Yay! 🎉</h2>
+                    <p class="celebration-message">
+                        You just made me the happiest person alive!
+                    </p>
+                    <div class="final-hearts">
+                        <span class="final-heart">💖</span>
+                        <span class="final-heart">💕</span>
+                        <span class="final-heart">💗</span>
+                    </div>
+                    <p class="love-message">
+                        I love you to SamSun Nisha 🌙✨
+                    </p>
+                    <button class="btn btn-secondary" onclick="nextScreen(7)" style="margin-top: 2rem;">
+                        <span>One last thing...</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screen 7: Eternal Love -->
+    <section class="screen" id="screen7">
+        <div class="container">
+            <div class="content-wrapper fade-in-up">
+                <div class="eternal-love-box glass-effect">
+                    <div class="infinity-icon pulse">∞</div>
+                    <h2 class="section-title eternal-title">You are my first and last love</h2>
+                    <div class="final-sparkles">✨💖✨</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
